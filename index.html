@@ -11,31 +11,24 @@
       --red-dark: #a90f16;
       --ink: #172033;
       --muted: #657086;
-      --surface: #ffffff;
+      --surface: #fff;
       --soft: #fff5f5;
-      --gold: #f4c64e;
       --shadow: 0 18px 48px rgba(23, 32, 51, .12);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
     }
     .recognition {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden; isolation: isolate;
       padding: clamp(56px, 8vw, 100px) 20px;
-      isolation: isolate;
     }
     .recognition::before, .recognition::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border-radius: 50%;
-      filter: blur(2px);
+      content: ""; position: absolute; z-index: -1; border-radius: 50%;
       pointer-events: none;
     }
     .recognition::before {
@@ -48,19 +41,15 @@
     }
     .container { width: min(1120px, 100%); margin: 0 auto; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 13px; border-radius: 999px;
-      color: var(--red-dark); background: #ffe9e9;
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px;
+      border-radius: 999px; color: var(--red-dark); background: #ffe9e9;
       font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
     }
     .eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(215,25,32,.12); }
     .heading { max-width: 720px; margin: 18px 0 12px; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.04; letter-spacing: -.045em; }
     .heading strong { color: var(--red); }
     .intro { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.1rem); line-height: 1.7; }
-    .cards {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px; margin-top: 42px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 42px; }
     .card {
       position: relative; overflow: hidden; background: var(--surface);
       border: 1px solid rgba(23,32,51,.08); border-radius: 24px;
@@ -69,20 +58,15 @@
     .card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(23,32,51,.17); }
     .card-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top center; background: #e9edf4; }
     .card-content { padding: 22px 24px 25px; }
-    .card-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      color: var(--red-dark); background: var(--soft); border-radius: 999px;
-      padding: 7px 11px; font-size: .75rem; font-weight: 800; letter-spacing: .04em;
-    }
+    .card-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--red-dark); background: var(--soft); border-radius: 999px; padding: 7px 11px; font-size: .75rem; font-weight: 800; }
     .card h3 { margin: 14px 0 6px; font-size: 1.35rem; letter-spacing: -.02em; }
     .card p { margin: 0; color: var(--muted); line-height: 1.6; }
     .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #edf0f5; }
     .id { color: #30394b; font-weight: 800; letter-spacing: .04em; }
     .star { color: #d49b13; font-size: 1.1rem; letter-spacing: .08em; }
     .closing {
-      display: flex; align-items: center; gap: 16px; margin-top: 30px;
-      padding: 20px 24px; border-radius: 18px; color: #fff;
-      background: linear-gradient(110deg, var(--red-dark), var(--red));
+      display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 20px 24px;
+      border-radius: 18px; color: #fff; background: linear-gradient(110deg, var(--red-dark), var(--red));
       box-shadow: 0 14px 30px rgba(215,25,32,.2);
     }
     .closing-icon { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,255,255,.16); font-size: 1.5rem; }
@@ -100,8 +84,11 @@
   </style>
 </head>
 <body>
-  <!-- Seção pronta para ser copiada para sua landing page.
-       Mantenha a pasta assets junto deste arquivo para carregar as imagens. -->
+  <!--
+    SEÇÃO RECONHECIMENTO:
+    As imagens ficam na mesma pasta deste index.html.
+    Por isso, os caminhos abaixo usam somente o nome do arquivo.
+  -->
   <section class="recognition" id="reconhecimento" aria-labelledby="recognition-title">
     <div class="container">
       <span class="eyebrow"><span aria-hidden="true"></span> Valorização de resultados</span>
@@ -113,38 +100,31 @@
 
       <div class="cards">
         <article class="card">
-          <img class="card-image" src="assets/reconhecimento-fernando-detalhado.jpg"
-               alt="Certificado ilustrado de reconhecimento TNPS para Fernando Massahiro, matrícula Z688632, com nota promotora em novembro." loading="lazy">
+          <img class="card-image" src="reconhecimento-fernando-detalhado.jpg"
+               alt="Arte de reconhecimento TNPS para Fernando Massahiro, matrícula Z688632, com nota promotora em novembro." loading="lazy">
           <div class="card-content">
             <span class="card-tag">🏆 Nota promotora</span>
             <h3>Fernando Massahiro</h3>
             <p>Reconhecimento por alcançar uma nota promotora no TNPS em novembro.</p>
-            <div class="card-footer">
-              <span class="id">Z688632</span>
-              <span class="star" aria-label="Destaque">★★★★★</span>
-            </div>
+            <div class="card-footer"><span class="id">Z688632</span><span class="star" aria-label="Destaque">★★★★★</span></div>
           </div>
         </article>
 
         <article class="card">
-          <img class="card-image" src="assets/reconhecimento-fernando.jpg"
+          <img class="card-image" src="reconhecimento-fernando.jpg"
                alt="Arte de reconhecimento TNPS para Fernando Massahiro, matrícula Z688632, equipe do supervisor Kaique." loading="lazy">
           <div class="card-content">
             <span class="card-tag">⭐ Técnico destaque</span>
             <h3>Fernando Massahiro</h3>
             <p>Reconhecimento da equipe pela dedicação e excelência no atendimento.</p>
-            <div class="card-footer">
-              <span class="id">Z688632</span>
-              <span class="star" aria-label="Destaque">★★★★★</span>
-            </div>
+            <div class="card-footer"><span class="id">Z688632</span><span class="star" aria-label="Destaque">★★★★★</span></div>
           </div>
         </article>
       </div>
 
       <div class="closing">
         <div class="closing-icon" aria-hidden="true">👏</div>
-        <p>
-          Sua dedicação e excelência no atendimento fazem a diferença!
+        <p>Sua dedicação e excelência no atendimento fazem a diferença!
           <small>Reconhecimento TNPS · Equipe de Excelência · Supervisor Kaique</small>
         </p>
       </div>
