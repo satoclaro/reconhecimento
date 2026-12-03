@@ -1,73 +1,32 @@
-# Seção Reconhecimento TNPS — imagens na raiz
+# Seções de Reconhecimento e Depoimentos — Landing Page
 
-Esta versão foi simplificada para publicar no GitHub: **as imagens ficam na mesma pasta do `index.html`**, sem a pasta `assets`.
+Este pacote contém o código HTML/CSS/JS responsivo e as 6 imagens organizadas para integrar as seções **Reconhecimento** e **Depoimentos** na sua Landing Page.
 
-## 1. Arquivos do projeto
-
-Depois de extrair o ZIP, você verá:
+## Estrutura de Arquivos
 
 ```text
-reconhecimento_tnps_raiz/
-├── index.html
-├── README.md
-├── reconhecimento-fernando-detalhado.jpg
-└── reconhecimento-fernando.jpg
+reconhecimento_depoimentos/
+├── index.html                 # Página completa com estilos, seções e lightbox
+├── README.md                  # Este guia de integração
+└── img/
+    ├── reconhecimento-1.jpg   # Foto 1: Técnico Destaque - Nota Promotora no TNPS
+    ├── reconhecimento-2.jpg   # Foto 2: Nota Promotora em Novembro
+    ├── reconhecimento-3.png   # Foto 3: Campanha CSR | Claro - Técnico Nota 10
+    ├── depoimento-1.jpg       # Foto 4: Pesquisa NPS Nota 10 com comentário do cliente
+    ├── depoimento-2.jpg       # Foto 5: Avaliação direta do técnico (Nota 10)
+    └── depoimento-3.jpg       # Foto 6: Atributos elogiados (Conhecimento, Limpeza e Organização)
 ```
 
-É importante manter os quatro arquivos juntos na mesma pasta.
+## Como Integrar na sua Landing Page Existente
 
-## 2. Como testar no celular ou computador
-
-1. Extraia o ZIP.
-2. Abra o arquivo `index.html` no navegador.
-3. Se as imagens aparecerem, a estrutura está correta.
-
-## 3. Como colocar no GitHub
-
-1. Entre no seu repositório do site no GitHub.
-2. Abra a página principal do repositório (a lista de arquivos).
-3. Toque em **Add file** / **Adicionar arquivo** e escolha **Upload files** / **Enviar arquivos**.
-4. Selecione `index.html`, `README.md`, `reconhecimento-fernando-detalhado.jpg` e `reconhecimento-fernando.jpg`.
-5. Envie os arquivos para a mesma pasta onde está o `index.html` principal do seu site. Se o site já tem um `index.html`, **não o substitua sem antes integrar a seção**: copie o bloco `<section id="reconhecimento">...</section>` e os estilos CSS deste pacote para o arquivo principal.
-6. Confirme em **Commit changes** / **Confirmar alterações**.
-
-## 4. Como as imagens são chamadas no HTML
-
-Como os arquivos ficam ao lado do HTML, o código usa apenas o nome:
-
-```html
-<img src="reconhecimento-fernando-detalhado.jpg" alt="Reconhecimento TNPS">
-<img src="reconhecimento-fernando.jpg" alt="Reconhecimento TNPS">
-```
-
-Não escreva `assets/` antes do nome. O nome no `src` precisa ser idêntico ao nome do arquivo, incluindo hífens e extensão. No GitHub, letras maiúsculas e minúsculas também fazem diferença.
-
-## 5. Como integrar à sua landing page que já existe
-
-Se você já tem um site publicado:
-
-1. Faça uma cópia de segurança do seu `index.html` atual.
-2. Abra o `index.html` deste pacote e copie todo o bloco `<style> ... </style>` para o `<head>` do seu site.
-3. Copie o bloco `<section class="recognition" id="reconhecimento"> ... </section>` para dentro do `<body>`, no ponto em que deseja mostrar a seção.
-4. Envie as duas imagens para a mesma pasta do `index.html` principal.
-5. Confira se os caminhos das imagens continuam exatamente como no exemplo acima.
-6. Salve/commite as alterações e aguarde o GitHub Pages atualizar o site.
-
-## 6. Link no menu da página
-
-Para criar um link que leve até a seção, adicione no menu:
-
-```html
-<a href="#reconhecimento">Reconhecimento</a>
-```
-
-O atributo `id="reconhecimento"` já está na seção.
-
-## 7. Alterar textos ou imagens
-
-- Para trocar o nome, edite `Fernando Massahiro` no HTML.
-- Para trocar matrícula, edite `Z688632`.
-- Para trocar o supervisor, edite `Kaique`.
-- Para trocar uma foto, envie a nova imagem para a mesma pasta e mantenha o nome atual, ou altere o valor do atributo `src` no HTML.
-
-**Dica:** se o seu repositório já contém o site completo, não envie este `index.html` por cima do principal. Use as instruções da seção 5 para incorporar somente a seção de reconhecimento.
+1. **Copie a pasta `img/`**: Coloque os arquivos da pasta `img/` no diretório de imagens do seu projeto (ou no mesmo diretório do seu `index.html`).
+2. **Copie o CSS**: Copie o conteúdo da tag `<style>` do arquivo `index.html` para o seu arquivo CSS principal (ex.: `style.css`). Caso sua página já utilize tema escuro, ajuste apenas as variáveis em `:root` se necessário.
+3. **Copie o HTML das Seções**:
+   - Copie o bloco `<section id="reconhecimento">...</section>` para a primeira parte desejada.
+   - Copie o bloco `<section id="depoimentos">...</section>` logo abaixo.
+   - Copie a `<div id="lightbox">...</div>` e a tag `<script>...</script>` antes do fechamento de `</body>` para manter o recurso de clique para ampliar as fotos.
+4. **Menu de Navegação**: Adicione os links âncora no seu menu:
+   ```html
+   <a href="#reconhecimento">Reconhecimento</a>
+   <a href="#depoimentos">Depoimentos</a>
+   ```
